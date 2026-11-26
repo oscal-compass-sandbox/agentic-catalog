@@ -20,3 +20,4 @@ columns:
 
 property:
   name: lifecycle-phases
+  ns: https://github.com/cncf-oscal-compass

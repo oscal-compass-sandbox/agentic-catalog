@@ -83,6 +83,7 @@ def build_catalog(config: dict, catalog_uuid: str) -> dict:
     csv_path = REPO_ROOT / config["input"]["csv"]
     columns = config["columns"]
     property_name = config["property"]["name"]
+    property_ns = config["property"]["ns"]
     catalog_meta = config["catalog"]
 
     group_ids = IdRegistry()
@@ -138,6 +139,7 @@ def build_catalog(config: dict, catalog_uuid: str) -> dict:
                 control["props"] = [
                     {
                         "name": property_name,
+                        "ns": property_ns,
                         "value": ", ".join(phases),
                     }
                 ]
