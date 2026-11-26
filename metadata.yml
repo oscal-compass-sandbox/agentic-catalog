@@ -1,0 +1,22 @@
+catalog:
+  title: Agentic AI controls framework
+  version: "1.0.0"
+  oscal-version: 1.2.1
+
+input:
+  csv: data/cncf_cloud_native_agentic_controls_catalog_merged.csv
+
+output:
+  catalog: trestle.ws/catalogs/cncf/catalog.json
+
+columns:
+  category: Category
+  subcategory: Subcategory
+  control-id: Control ID
+  title: Title
+  statement: Description
+  lifecycle-phase: Lifecycle Phase
+  also-applies-to-phase: Also Applies To Phase(s)
+
+property:
+  name: lifecycle-phases

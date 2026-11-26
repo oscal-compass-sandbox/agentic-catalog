@@ -1,0 +1,2930 @@
+{
+  "catalog": {
+    "uuid": "b8895fac-2d68-404f-a0d4-7a9d5af448ec",
+    "metadata": {
+      "title": "Agentic AI controls framework",
+      "last-modified": "2026-11-26T10:42:46Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.1"
+    },
+    "groups": [
+      {
+        "id": "general-container-best-practices",
+        "title": "General Container Best Practices",
+        "groups": [
+          {
+            "id": "general-container-best-practices--security",
+            "title": "Security",
+            "controls": [
+              {
+                "id": "GEN-SEC-01",
+                "title": "Enforce least privilege for containers",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-01_smt",
+                    "name": "statement",
+                    "prose": "Grant containers only the minimal permissions required to operate in order to minimize the attack surface. Configure user controls, network policies, container security contexts and access control accordingly."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-02",
+                "title": "Apply information hiding to container dependencies",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-02_smt",
+                    "name": "statement",
+                    "prose": "Do not expose unnecessary dependencies or internals outside the container boundary."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-03",
+                "title": "Package only what is needed",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-03_smt",
+                    "name": "statement",
+                    "prose": "Keep images minimal by using multi-stage builds and including only required components. Do not leak build tools, credentials or secrets into the final image."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-04",
+                "title": "Use trusted images and scan them regularly",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-04_smt",
+                    "name": "statement",
+                    "prose": "Source container images from official, trusted repositories and scan images for vulnerabilities on a regular basis."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-05",
+                "title": "Sign and verify container images",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-05_smt",
+                    "name": "statement",
+                    "prose": "Sign images and verify the signatures before deployment to ensure the integrity and provenance of container images."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-06",
+                "title": "Annotate images with OCI-compliant metadata",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-06_smt",
+                    "name": "statement",
+                    "prose": "Add OCI-compliant annotations to images to document metadata such as source, version, authorship, scan status and signature information."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-07",
+                "title": "Follow secret management best practices",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-07_smt",
+                    "name": "statement",
+                    "prose": "Never bake secrets into container images. Use Kubernetes Secrets or integrate with a dedicated secret manager."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-08",
+                "title": "Run containers as non-root users",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-08_smt",
+                    "name": "statement",
+                    "prose": "Define a non-root user in the Dockerfile and configure the runtime to use it, limiting the blast radius of a security breach."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-09",
+                "title": "Keep base images patched and prefer distroless",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-09_smt",
+                    "name": "statement",
+                    "prose": "Continuously monitor and update container base images to pick up security patches and avoid known vulnerabilities. Use distroless images where possible."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-10",
+                "title": "Log and monitor container runtime activity",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-10_smt",
+                    "name": "statement",
+                    "prose": "Monitor runtime behavior, resource usage, filesystem access, network activity and system calls to detect anomalies or security incidents early."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-SEC-11",
+                "title": "Require reproducible builds and contained execution for sensitive agents",
+                "parts": [
+                  {
+                    "id": "GEN-SEC-11_smt",
+                    "name": "statement",
+                    "prose": "Build images for sensitive agents reproducibly so artifacts can be independently verified, and run those agents in sandboxed containers with strict network and syscall limits."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "general-container-best-practices--observability",
+            "title": "Observability",
+            "controls": [
+              {
+                "id": "GEN-OBS-01",
+                "title": "Adopt a standard MELT observability stack",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-01_smt",
+                    "name": "statement",
+                    "prose": "Use a standard stack covering Metrics, Events, Logs and Traces, consolidating them to provide explainability and debuggability of the system."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-02",
+                "title": "Collect network flow logs",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-02_smt",
+                    "name": "statement",
+                    "prose": "Incorporate network observability by collecting flow logs for security, performance monitoring and troubleshooting."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-03",
+                "title": "Monitor data-path resource and network metrics",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-03_smt",
+                    "name": "statement",
+                    "prose": "Monitor resource-specific and relevant network metrics on the data path between key components to ensure system robustness."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-04",
+                "title": "Monitor disk usage",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-04_smt",
+                    "name": "statement",
+                    "prose": "Monitor disk usage on nodes and persistent volumes to prevent outages caused by storage exhaustion."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-05",
+                "title": "Monitor CPU and GPU utilization",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-05_smt",
+                    "name": "statement",
+                    "prose": "Monitor CPU and GPU usage at node and container level to detect bottlenecks, and prepare for the overhead of in-place pod resizing."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-06",
+                "title": "Monitor control plane and node health",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-06_smt",
+                    "name": "statement",
+                    "prose": "Monitor the health of the Kubernetes control plane and cluster nodes."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-07",
+                "title": "Instrument workloads with application and business metrics",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-07_smt",
+                    "name": "statement",
+                    "prose": "Instrument workloads to expose application-level and business-critical metrics in addition to system-level metrics."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-08",
+                "title": "Alert on SLO/SLA thresholds",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-08_smt",
+                    "name": "statement",
+                    "prose": "Set up alerting based on defined SLO and SLA thresholds."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-09",
+                "title": "Implement cost observability",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-09_smt",
+                    "name": "statement",
+                    "prose": "Implement cost observability to support GPU and LLM benchmarking."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-10",
+                "title": "Secure the observability pipeline",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-10_smt",
+                    "name": "statement",
+                    "prose": "Protect observability pipelines to prevent tampering with audit trails produced by agents."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-OBS-11",
+                "title": "Define data retention and aggregation policies",
+                "parts": [
+                  {
+                    "id": "GEN-OBS-11_smt",
+                    "name": "statement",
+                    "prose": "Set up retention and aggregation policies for observability data."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "general-container-best-practices--availability-and-fault-tolerance",
+            "title": "Availability and Fault Tolerance",
+            "controls": [
+              {
+                "id": "GEN-AFT-01",
+                "title": "Set resource requests and limits",
+                "parts": [
+                  {
+                    "id": "GEN-AFT-01_smt",
+                    "name": "statement",
+                    "prose": "Define reasonable CPU/GPU and memory requests and limits in Kubernetes pod specs to prevent noisy-neighbor issues and ensure container stability."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-AFT-02",
+                "title": "Use PodDisruptionBudgets",
+                "parts": [
+                  {
+                    "id": "GEN-AFT-02_smt",
+                    "name": "statement",
+                    "prose": "Use PodDisruptionBudgets to enforce minimum pod availability during voluntary disruptions such as upgrades and node drains."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-AFT-03",
+                "title": "Spread replicas using anti-affinity or topology spread constraints",
+                "parts": [
+                  {
+                    "id": "GEN-AFT-03_smt",
+                    "name": "statement",
+                    "prose": "Distribute pod replicas across nodes or zones with Pod Anti-Affinity or Topology Spread Constraints to minimize the impact of node- or zone-level failures where possible."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GEN-AFT-04",
+                "title": "Scale dynamically with Horizontal Pod Autoscaler",
+                "parts": [
+                  {
+                    "id": "GEN-AFT-04_smt",
+                    "name": "statement",
+                    "prose": "Use HPA to scale workloads dynamically based on CPU, memory or custom metrics such as request volume."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "general-container-best-practices--availability-and-fault-tolerance-inference",
+            "title": "Availability and Fault Tolerance (inference)",
+            "controls": [
+              {
+                "id": "GEN-AFT-05",
+                "title": "Use Gateway API Inference Extensions for inference-served models",
+                "parts": [
+                  {
+                    "id": "GEN-AFT-05_smt",
+                    "name": "statement",
+                    "prose": "Apply path-based routing rules for inference-served AI models through the Kubernetes Gateway API Inference Extensions (e.g., InferencePool endpoints) to improve robustness and availability and to support dynamic agent deployments. Note: the general availability items do not cover MCP, agent-to-agent or LLM tooling concerns."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "control-and-communication",
+        "title": "Control and Communication",
+        "groups": [
+          {
+            "id": "control-and-communication--design-principles",
+            "title": "Design Principles",
+            "controls": [
+              {
+                "id": "COM-01",
+                "title": "Apply microservice communication principles to agent architectures",
+                "parts": [
+                  {
+                    "id": "COM-01_smt",
+                    "name": "statement",
+                    "prose": "Follow information hiding, minimal endpoint exposure (only the services that are required) and clear contract-based communication in agentic architectures, and apply increased operational rigor and secure communications to account for unpredictable agent behavior."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-22",
+                "title": "Design agentic applications to fail safe, assuming components can be compromised",
+                "parts": [
+                  {
+                    "id": "COM-22_smt",
+                    "name": "statement",
+                    "prose": "Design agentic applications with security fault tolerance that assumes LLM components, agentic function components and external sources may fail, be exploited or become unavailable, so a compromised component cannot silently cause systemic harm."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "control-and-communication--orchestration-flow-safety-and-fault-tolerance",
+            "title": "Orchestration Flow, Safety and Fault Tolerance",
+            "controls": [
+              {
+                "id": "COM-02",
+                "title": "Design orchestration using GitOps principles",
+                "parts": [
+                  {
+                    "id": "COM-02_smt",
+                    "name": "statement",
+                    "prose": "Design and implement orchestration of agent workflows, task assignments and communication patterns using GitOps principles. Evaluate architectural patterns (e.g., centralized, decentralized, star, ring) and their implications for safety, fault tolerance, security and control."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "control-and-communication--tools-and-services",
+            "title": "Tools and Services",
+            "controls": [
+              {
+                "id": "COM-03",
+                "title": "Standardize on a common approach to tool access",
+                "parts": [
+                  {
+                    "id": "COM-03_smt",
+                    "name": "statement",
+                    "prose": "Pursue a common approach for accessing tools (MCP, A2A, ACP, etc.). Pick the right tool for each task, but justify any variance, since unnecessary entropy increases the complexity of operating and monitoring the solution."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-04",
+                "title": "Define fallback behavior when access control is unreachable",
+                "parts": [
+                  {
+                    "id": "COM-04_smt",
+                    "name": "statement",
+                    "prose": "Account for contingencies in connectivity to access control mechanisms: define how an agent or tool behaves if it cannot reach the central access control system, which systems must remain accessible, and which telemetry must be emitted when communications are lost."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "control-and-communication--agent-connectivity-to-ai-models",
+            "title": "Agent Connectivity to AI Models",
+            "controls": [
+              {
+                "id": "COM-05",
+                "title": "Define behavior on loss of model connectivity",
+                "parts": [
+                  {
+                    "id": "COM-05_smt",
+                    "name": "statement",
+                    "prose": "For agents using on-premise, private or public cloud models (potentially several in a multi-agent system), define which processes can continue and which must stop when a given model becomes unavailable."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-06",
+                "title": "Monitor critical model dependencies and enable failover",
+                "parts": [
+                  {
+                    "id": "COM-06_smt",
+                    "name": "statement",
+                    "prose": "Consider a Kubernetes custom watcher pod/controller to monitor critical resources such as a model provider and apply alternative deployments when communication is disrupted."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "COM-07",
+                "title": "Observe model-connectivity faults via gateway or proxy",
+                "parts": [
+                  {
+                    "id": "COM-07_smt",
+                    "name": "statement",
+                    "prose": "Use a gateway and/or proxy combined with robust observability mechanisms so that faults in agent-to-model communication are visible and allow intervention."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "control-and-communication--agents-to-other-agents",
+            "title": "Agents to Other Agents",
+            "controls": [
+              {
+                "id": "COM-08",
+                "title": "Use structured, secure peer-to-peer agent protocols",
+                "parts": [
+                  {
+                    "id": "COM-08_smt",
+                    "name": "statement",
+                    "prose": "Use protocols designed for secure, dynamic and structured peer-to-peer agent interaction (e.g., A2A), including across heterogeneous agent ecosystems."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-19",
+                "title": "Sign and validate inter-agent messages",
+                "parts": [
+                  {
+                    "id": "COM-19_smt",
+                    "name": "statement",
+                    "prose": "Digitally sign inter-agent messages, hash both payload and context, and validate messages for hidden or modified natural-language instructions using natural-language-aware sanitization and intent-diffing to detect goal or parameter tampering."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "COM-20",
+                "title": "Protect agent exchanges against replay",
+                "parts": [
+                  {
+                    "id": "COM-20_smt",
+                    "name": "statement",
+                    "prose": "Protect exchanges between agents with nonces, session identifiers and timestamps tied to task windows, and keep short-term message fingerprints or state hashes to detect cross-context replays of stale delegation or coordination messages."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-21",
+                "title": "Reduce metadata-based inference of agent behavior",
+                "parts": [
+                  {
+                    "id": "COM-21_smt",
+                    "name": "statement",
+                    "prose": "Where feasible, use fixed-size or padded messages, smoothed communication rates and non-deterministic schedules so traffic analysis cannot reveal agent roles or decision cycles."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "control-and-communication--input-output-validation",
+            "title": "Input/Output Validation",
+            "controls": [
+              {
+                "id": "COM-09",
+                "title": "Validate tool-call and service payloads against schemas",
+                "parts": [
+                  {
+                    "id": "COM-09_smt",
+                    "name": "statement",
+                    "prose": "Define schemas (JSON Schema, Protobuf or OpenAPI) and validate payloads during tool calls and external service invocations to increase predictability and avoid cascading failures from the non-deterministic behavior of generative AI."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "COM-10",
+                "title": "Enforce data constraints on agent inputs and outputs",
+                "parts": [
+                  {
+                    "id": "COM-10_smt",
+                    "name": "statement",
+                    "prose": "Enforce data constraints to prevent malformed input, malicious content injection and drift caused by inconsistent formats."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "control-and-communication--protocols",
+            "title": "Protocols",
+            "controls": [
+              {
+                "id": "COM-11",
+                "title": "Apply narrowly scoped MCP server tool access",
+                "parts": [
+                  {
+                    "id": "COM-11_smt",
+                    "name": "statement",
+                    "prose": "When using the Model Context Protocol, expose only the specific tools an agent requires through narrowly scoped MCP servers, for both security and performance reasons."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-12",
+                "title": "Evaluate protocols against the problem space they address",
+                "parts": [
+                  {
+                    "id": "COM-12_smt",
+                    "name": "statement",
+                    "prose": "Assess emerging agentic protocols (MCP for tool exposure, A2A for inter-agent communication, AP2 for cryptographically signed agent payments, plus agent discovery, trust and identification services) against the specific problem each one solves. Note that this area has a very high rate of change."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "control-and-communication--message-and-communication-design",
+            "title": "Message and Communication Design",
+            "controls": [
+              {
+                "id": "COM-13",
+                "title": "Consider event-driven buses for asynchronous agent communication",
+                "parts": [
+                  {
+                    "id": "COM-13_smt",
+                    "name": "statement",
+                    "prose": "Consider event buses such as Kafka (and Flink for stream processing) where asynchronous communication is needed, e.g., long-running tasks, telemetry, decision logs or coordination signals. Handle and secure data on these buses carefully when used by agent-based systems."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-14",
+                "title": "Assess gRPC streaming data rates and token-limit impact",
+                "parts": [
+                  {
+                    "id": "COM-14_smt",
+                    "name": "statement",
+                    "prose": "When using gRPC, assess the input rate of streaming data to decide whether an ELT or ETL approach is needed, and evaluate the impact of streamed data volume on agent token limits when interfacing with models."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-15",
+                "title": "Assess REST payload, latency and streaming limitations",
+                "parts": [
+                  {
+                    "id": "COM-15_smt",
+                    "name": "statement",
+                    "prose": "When using REST, consider that large payloads may affect latency, that it is less performant than gRPC, and that it lacks native streaming support, which may be required for long-lived agent actions."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "control-and-communication--discovery-and-agent-registries",
+            "title": "Discovery and Agent Registries",
+            "controls": [
+              {
+                "id": "COM-16",
+                "title": "Use DNS or service-mesh based discovery",
+                "parts": [
+                  {
+                    "id": "COM-16_smt",
+                    "name": "statement",
+                    "prose": "Use Kubernetes-native DNS or service mesh registries for agent and tool discovery, according to the agent system design. Service meshes maintain a dynamic directory of running services, agents and tools with their metadata and network endpoints."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-17",
+                "title": "Consider purpose-built agent and tool registries",
+                "parts": [
+                  {
+                    "id": "COM-17_smt",
+                    "name": "statement",
+                    "prose": "Consider emerging agent and tool registries that track endpoints plus metadata such as capabilities, health and status, so workflows can select the most appropriate resources at runtime and adapt to changing environments."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "COM-18",
+                "title": "Provide alternative discovery for air-gapped environments",
+                "parts": [
+                  {
+                    "id": "COM-18_smt",
+                    "name": "statement",
+                    "prose": "In air-gapped scenarios without access to centralized registries, consider alternatives such as static or multicast-based registration."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "agentic-observability",
+        "title": "Agentic Observability",
+        "groups": [
+          {
+            "id": "agentic-observability--metrics",
+            "title": "Metrics",
+            "controls": [
+              {
+                "id": "OBS-01",
+                "title": "Track token usage per inference activity",
+                "parts": [
+                  {
+                    "id": "OBS-01_smt",
+                    "name": "statement",
+                    "prose": "Configure metrics for tokens used in inference with a given model, including metadata (role, model, etc.). Optionally capture finer-grained measures such as TTFT/TPOT/ITL and input/output/reasoning tokens, both inside and outside the cluster."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-02",
+                "title": "Monitor interactions with external tools and LLMs over time",
+                "parts": [
+                  {
+                    "id": "OBS-02_smt",
+                    "name": "statement",
+                    "prose": "Record interactions with external tools and LLMs as time-series metrics so thresholds, variance, deltas and trends can be monitored for diagnostics."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-03",
+                "title": "Track execution duration",
+                "parts": [
+                  {
+                    "id": "OBS-03_smt",
+                    "name": "statement",
+                    "prose": "Track duration of execution to compare models and help identify load-related challenges."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-04",
+                "title": "Track cost of inference",
+                "parts": [
+                  {
+                    "id": "OBS-04_smt",
+                    "name": "statement",
+                    "prose": "Track inference cost, using provider-reported cost for hosted models or derived values (e.g., power and maintenance cost) for private cloud environments."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-05",
+                "title": "Track precision and confidence of inference responses",
+                "parts": [
+                  {
+                    "id": "OBS-05_smt",
+                    "name": "statement",
+                    "prose": "Capture percentage-based confidence levels on inference responses to enable improvement comparisons and continuous evaluation."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-06",
+                "title": "Track rate-limit hits with metadata",
+                "parts": [
+                  {
+                    "id": "OBS-06_smt",
+                    "name": "statement",
+                    "prose": "Record rate-limit hits during inference, including metadata such as model, account and tokens used, so agent architectures can introduce pauses, update capacity or change model selection. Particularly relevant in on-prem deployments where concurrency is a factor."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-07",
+                "title": "Record use-case-specific quality metrics",
+                "parts": [
+                  {
+                    "id": "OBS-07_smt",
+                    "name": "statement",
+                    "prose": "Record use-case-specific metrics such as prompts used to validate correctness, hallucination rates, or success rate for self-improving agents."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-08",
+                "title": "Measure multi-agent flow performance",
+                "parts": [
+                  {
+                    "id": "OBS-08_smt",
+                    "name": "statement",
+                    "prose": "Use metrics beyond basic container health to measure precision of requests handled, time to complete a task, dwell time per function in a multi-agent architecture, and to compare tool exposure efficiency between services."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "agentic-observability--traces-and-spans",
+            "title": "Traces and Spans",
+            "controls": [
+              {
+                "id": "OBS-09",
+                "title": "Apply custom OpenTelemetry instrumentation in agent code",
+                "parts": [
+                  {
+                    "id": "OBS-09_smt",
+                    "name": "statement",
+                    "prose": "Use custom OpenTelemetry instrumentation in agent code (Python, Rust, Go, etc.) for a clear end-to-end view of communications, including process hooks specific to the execution flow."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-10",
+                "title": "Apply OpenTelemetry auto-instrumentation in Kubernetes",
+                "parts": [
+                  {
+                    "id": "OBS-10_smt",
+                    "name": "statement",
+                    "prose": "Consider OpenTelemetry auto-instrumentation in Kubernetes to monitor system diagnostics, particularly in on-premise deployments where GPU capacity can affect serving models to multiple agents or consumers."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-11",
+                "title": "Create execution hooks that emit spans",
+                "parts": [
+                  {
+                    "id": "OBS-11_smt",
+                    "name": "statement",
+                    "prose": "Build agent code with hooks so that per-process executions are captured as spans within the broader application trace."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-12",
+                "title": "Propagate workflow identifiers using OpenTelemetry baggage",
+                "parts": [
+                  {
+                    "id": "OBS-12_smt",
+                    "name": "statement",
+                    "prose": "Configure metadata such as user ID, session ID, context-related activity and container ID as OpenTelemetry signals (e.g., baggage) so unique identifiers are common to each agentic workflow or action, supporting debuggability and explainability."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-13",
+                "title": "Provide end-to-end traceability for regulatory explainability",
+                "parts": [
+                  {
+                    "id": "OBS-13_smt",
+                    "name": "statement",
+                    "prose": "Deploy traceability across agents, databases and ancillary components to give a clear view of communication flows, supporting regional explainability mandates (e.g., EU AI regulations)."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "agentic-observability--logs",
+            "title": "Logs",
+            "controls": [
+              {
+                "id": "OBS-14",
+                "title": "Write logs with natural-language reuse in mind",
+                "parts": [
+                  {
+                    "id": "OBS-14_smt",
+                    "name": "statement",
+                    "prose": "Author logs in a natural-language-friendly way so they can be reused by cooperating AI model-based systems for debugging."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-15",
+                "title": "Use a common system time across agent components",
+                "parts": [
+                  {
+                    "id": "OBS-15_smt",
+                    "name": "statement",
+                    "prose": "Deploy a common system time across agent architectures so operational data and flows can be easily monitored and correlated."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-16",
+                "title": "Use a common structured log format",
+                "parts": [
+                  {
+                    "id": "OBS-16_smt",
+                    "name": "statement",
+                    "prose": "Maintain a common, structured data format throughout the deployment to simplify data cleaning and transformation."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-17",
+                "title": "Adopt canonical logging from the start",
+                "parts": [
+                  {
+                    "id": "OBS-17_smt",
+                    "name": "statement",
+                    "prose": "Consider canonical logging from the beginning so valid log-based metrics are saved to a central point for reuse, improving post-mortem diagnostics and auditability."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "agentic-observability--continuous-monitoring-and-adaptive-control",
+            "title": "Continuous Monitoring and Adaptive Control",
+            "controls": [
+              {
+                "id": "OBS-18",
+                "title": "Monitor agent trajectories using OpenTelemetry semantic conventions",
+                "parts": [
+                  {
+                    "id": "OBS-18_smt",
+                    "name": "statement",
+                    "prose": "Use industry-standard methods such as OpenTelemetry with clearly defined semantic conventions for continuous monitoring of agent trajectories and performance."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-19",
+                "title": "Reassess periodically to detect performance drift",
+                "parts": [
+                  {
+                    "id": "OBS-19_smt",
+                    "name": "statement",
+                    "prose": "Implement periodic reassessment, using time-series monitoring of key metrics, to detect performance drift or emerging issues over time."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "OBS-20",
+                "title": "Integrate feedback loops and self-correction",
+                "parts": [
+                  {
+                    "id": "OBS-20_smt",
+                    "name": "statement",
+                    "prose": "Integrate feedback loops that let agents learn from past experience and adapt strategies in dynamic environments, including self-correction mechanisms such as reinforcement learning to improve reliability."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "governance",
+        "title": "Governance",
+        "groups": [
+          {
+            "id": "governance--foundations",
+            "title": "Foundations",
+            "controls": [
+              {
+                "id": "GOV-01",
+                "title": "Treat governance as a mandatory foundational layer",
+                "parts": [
+                  {
+                    "id": "GOV-01_smt",
+                    "name": "statement",
+                    "prose": "Apply governance as a mandatory foundational layer in cloud native agentic deployments."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-02",
+                "title": "Adopt dynamic, flexible governance for emergent behavior",
+                "parts": [
+                  {
+                    "id": "GOV-02_smt",
+                    "name": "statement",
+                    "prose": "Use a more dynamic and flexible governance approach than traditional software governance to deal with emergent behaviors in LLM-based multi-agent systems."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-03",
+                "title": "Design for regulatory adherence from the outset",
+                "parts": [
+                  {
+                    "id": "GOV-03_smt",
+                    "name": "statement",
+                    "prose": "Provide for regulatory adherence, including transparency and accountability, in the initial system design to avoid costly refactoring later."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-04",
+                "title": "Validate fitness for purpose before production deployment",
+                "parts": [
+                  {
+                    "id": "GOV-04_smt",
+                    "name": "statement",
+                    "prose": "Before an agent is deployed, validate its fitness for purpose, including adherence to defined policies and robustness against known failure modes."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-05",
+                "title": "Evaluate beyond task accuracy and completion time",
+                "parts": [
+                  {
+                    "id": "GOV-05_smt",
+                    "name": "statement",
+                    "prose": "Assess agents with multifaceted attributes rather than siloed metrics such as task completion accuracy or job completion time."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-06",
+                "title": "Run governance as an integrated, ongoing lifecycle process",
+                "parts": [
+                  {
+                    "id": "GOV-06_smt",
+                    "name": "statement",
+                    "prose": "Treat governance of Kubernetes-based agentic applications as an ongoing process across the entire LLMOps lifecycle, combining technical implementation, policy frameworks and continuous oversight."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "governance--evaluation-approach",
+            "title": "Evaluation Approach",
+            "controls": [
+              {
+                "id": "GOV-07",
+                "title": "Tailor evaluation to the target use case",
+                "parts": [
+                  {
+                    "id": "GOV-07_smt",
+                    "name": "statement",
+                    "prose": "Adjust evaluation priorities by application and use case, and tailor the approach to the actual system in which the agent is embedded."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-08",
+                "title": "Define success criteria and assess output quality",
+                "parts": [
+                  {
+                    "id": "GOV-08_smt",
+                    "name": "statement",
+                    "prose": "Define clear success criteria and a success rate of execution, together with quality evaluation of outputs."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-09",
+                "title": "Assess total cost of usage",
+                "parts": [
+                  {
+                    "id": "GOV-09_smt",
+                    "name": "statement",
+                    "prose": "Evaluate total cost of usage including computational cost (processing time, memory), financial cost (API calls, tokens), environmental impact (CO2, carbon credits), human cost (oversight and setup time) and mandatory data storage (backups, audit trails)."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-10",
+                "title": "Evaluate reliability and robustness",
+                "parts": [
+                  {
+                    "id": "GOV-10_smt",
+                    "name": "statement",
+                    "prose": "Evaluate agent behavior in diverse and atypical test scenarios and its ability to withstand adversarial, bias-based and other attack vectors."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-11",
+                "title": "Evaluate safety and alignment",
+                "parts": [
+                  {
+                    "id": "GOV-11_smt",
+                    "name": "statement",
+                    "prose": "Assess adherence to specified constraints, avoidance of harmful outputs, and alignment with human values and intentions."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-12",
+                "title": "Evaluate interaction quality",
+                "parts": [
+                  {
+                    "id": "GOV-12_smt",
+                    "name": "statement",
+                    "prose": "Assess the naturalness, coherence and user-centeredness of agent communication and behavior during human interaction."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-13",
+                "title": "Use standard and uniform evaluation protocols",
+                "parts": [
+                  {
+                    "id": "GOV-13_smt",
+                    "name": "statement",
+                    "prose": "Provide clear guidelines for test administration, scoring and environment configuration so results are comparable and reproducible."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-14",
+                "title": "Instrument testing structures with a flexible evaluation framework",
+                "parts": [
+                  {
+                    "id": "GOV-14_smt",
+                    "name": "statement",
+                    "prose": "Instrument testing structures to benchmark a viable target evaluation state and to detect improvements or reductions in performance, using a flexible framework with clear evaluation criteria tailored to the target use case."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "governance--synthetic-data-and-test-scenarios",
+            "title": "Synthetic Data and Test Scenarios",
+            "controls": [
+              {
+                "id": "GOV-15",
+                "title": "Generate diverse, policy-driven synthetic test data and fault scenarios",
+                "parts": [
+                  {
+                    "id": "GOV-15_smt",
+                    "name": "statement",
+                    "prose": "Generate diverse and policy-driven synthetic datasets and/or fault scenarios for testing."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-16",
+                "title": "Align tests to realistic scenarios",
+                "parts": [
+                  {
+                    "id": "GOV-16_smt",
+                    "name": "statement",
+                    "prose": "Align tests to real-world scenarios, giving precedence to commonplace issues over corner cases."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-17",
+                "title": "Support human-in-the-loop calibration of tests",
+                "parts": [
+                  {
+                    "id": "GOV-17_smt",
+                    "name": "statement",
+                    "prose": "Enable human-in-the-loop (HITL) interaction to ground the testing setup for relevance and calibration."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-18",
+                "title": "Generate synthetic scenarios at scale with entropy",
+                "parts": [
+                  {
+                    "id": "GOV-18_smt",
+                    "name": "statement",
+                    "prose": "Be able to generate synthetic scenarios at scale that include entropy, so learned behavior does not invalidate test cycles."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "governance--granular-and-trajectory-based-assessment",
+            "title": "Granular and Trajectory-Based Assessment",
+            "controls": [
+              {
+                "id": "GOV-19",
+                "title": "Perform stepwise evaluation of agent actions",
+                "parts": [
+                  {
+                    "id": "GOV-19_smt",
+                    "name": "statement",
+                    "prose": "Assess individual agent actions and LLM calls step by step to support root cause analysis and diagnose failures in intermediate decisions such as tool selection and reasoning quality."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-20",
+                "title": "Perform trajectory-based assessment",
+                "parts": [
+                  {
+                    "id": "GOV-20_smt",
+                    "name": "statement",
+                    "prose": "Analyze the entire sequence of steps an agent takes against an expected optimal path, evaluating decision-making for complex multi-turn and multi-step tasks."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "governance--veracity-of-testing",
+            "title": "Veracity of Testing",
+            "controls": [
+              {
+                "id": "GOV-21",
+                "title": "Measure real-world applicability",
+                "parts": [
+                  {
+                    "id": "GOV-21_smt",
+                    "name": "statement",
+                    "prose": "Bridge the gap between benchmark performance and practical utility through integration testing within broader systems and workflows and user acceptance metrics (user satisfaction and trust)."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-22",
+                "title": "Use live benchmarks and continuous adaptation",
+                "parts": [
+                  {
+                    "id": "GOV-22_smt",
+                    "name": "statement",
+                    "prose": "Use adaptive, continuously updated benchmarks that reflect real-world complexity and dynamic conditions, including live datasets and multi-turn evaluation logic."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "governance--post-deployment-governance",
+            "title": "Post-Deployment Governance",
+            "controls": [
+              {
+                "id": "GOV-23",
+                "title": "Enforce data privacy and minimization",
+                "parts": [
+                  {
+                    "id": "GOV-23_smt",
+                    "name": "statement",
+                    "prose": "Enforce strict data minimization, transparent data governance policies and strong security measures to protect sensitive user data that agents access or process, in addition to traditional layered data protection."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-24",
+                "title": "Document model provenance and lifecycle telemetry",
+                "parts": [
+                  {
+                    "id": "GOV-24_smt",
+                    "name": "statement",
+                    "prose": "Track model provenance and telemetry across the LLMOps lifecycle using frameworks such as the Model Openness Framework (MOF), with transparent documentation from data preparation through deployment, including model cards and data cards."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-25",
+                "title": "Cryptographically sign model artifacts",
+                "parts": [
+                  {
+                    "id": "GOV-25_smt",
+                    "name": "statement",
+                    "prose": "Sign model artifacts (e.g., with Sigstore) to ensure integrity and provenance."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-26",
+                "title": "Automate auditing using Agent-as-a-Judge",
+                "parts": [
+                  {
+                    "id": "GOV-26_smt",
+                    "name": "statement",
+                    "prose": "Explore and implement automated evaluation approaches (LLM/Agent-as-a-Judge) for continuous, fine-grained and cost-effective assessment of agent performance and safety-policy adherence in production, reducing reliance on manual human annotation."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-27",
+                "title": "Build agent-level resilience patterns",
+                "parts": [
+                  {
+                    "id": "GOV-27_smt",
+                    "name": "statement",
+                    "prose": "Beyond Kubernetes self-healing, design agentic applications to handle failures without cascading impact, using agent-level retry logic, circuit breakers and graceful degradation specific to agent communication and tool interactions."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "GOV-28",
+                "title": "Include AI agents in the insider-threat program",
+                "parts": [
+                  {
+                    "id": "GOV-28_smt",
+                    "name": "statement",
+                    "prose": "Extend the established insider-threat program to cover AI agents, monitoring insider prompts intended to gain access to sensitive data or alter agent behavior and enabling investigation of outlier activity."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "security-agent-identity",
+        "title": "Security - Agent Identity",
+        "groups": [
+          {
+            "id": "security-agent-identity--agent-identity-practices",
+            "title": "Agent Identity Practices",
+            "controls": [
+              {
+                "id": "IDN-01",
+                "title": "Determine when user identity alone is sufficient",
+                "parts": [
+                  {
+                    "id": "IDN-01_smt",
+                    "name": "statement",
+                    "prose": "Use the user's identity alone as the agent identity only when the agent's existence and capabilities are strictly tied to the user being actively logged in; when the session ends, the agent must cease functioning or lose access, and its permissions mirror the user's exactly."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-02",
+                "title": "Use a dedicated agent identity when required",
+                "parts": [
+                  {
+                    "id": "IDN-02_smt",
+                    "name": "statement",
+                    "prose": "Use agent-specific identities when the agent acts beyond the user's permissions (e.g., cross-department or sensitive data), makes autonomous decisions (initiating workflows, API calls, placing orders), persists beyond the user session, or interacts with other agents and triggers downstream processes."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-03",
+                "title": "Assign a unique workload identity to each agent instance",
+                "parts": [
+                  {
+                    "id": "IDN-03_smt",
+                    "name": "statement",
+                    "prose": "Use cloud native workload identities (e.g., SPIFFE IDs, Kubernetes service accounts) per agent instance. Avoid shared or reused identities, which can cause agents to retain or leak state."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-04",
+                "title": "Avoid broad static service accounts",
+                "parts": [
+                  {
+                    "id": "IDN-04_smt",
+                    "name": "statement",
+                    "prose": "Do not use static service accounts with broad permissions; agent identity must be scoped, ephemeral and least privileged."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-05",
+                "title": "Prefer scoped tokens and define access fallback behavior",
+                "parts": [
+                  {
+                    "id": "IDN-05_smt",
+                    "name": "statement",
+                    "prose": "Prefer scoped JWTs or OAuth2 access tokens over static tokens to tightly control runtime authorization, and establish clear policies for access fallback behavior, including disconnected states."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-06",
+                "title": "Issue short-lived, automatically rotated credentials",
+                "parts": [
+                  {
+                    "id": "IDN-06_smt",
+                    "name": "statement",
+                    "prose": "Generate short-lived identities tied to the agent's runtime scope (e.g., OIDC tokens with TTL, SPIFFE/SVID certificates, ephemeral API credentials with strict TTLs) with automatic rotation. Credentials expire when the agent shuts down or the session times out."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-07",
+                "title": "Bind credentials to agent identity and execution context",
+                "parts": [
+                  {
+                    "id": "IDN-07_smt",
+                    "name": "statement",
+                    "prose": "Where possible, bind credentials to the agent's identity and execution context (e.g., a specific namespace or pod UID) to prevent reuse or theft."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-08",
+                "title": "Audit and log agent identity usage",
+                "parts": [
+                  {
+                    "id": "IDN-08_smt",
+                    "name": "statement",
+                    "prose": "Track which agent used which identity, when and for what purpose. Use secure, tamper-proof logging (e.g., append-only logs or systems with cryptographic guarantees) to support non-repudiation and forensic analysis."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-09",
+                "title": "Maintain a registry of validated agents (\"know your agents\")",
+                "parts": [
+                  {
+                    "id": "IDN-09_smt",
+                    "name": "statement",
+                    "prose": "Maintain a registry of validated agents and track who launched each agent, when, and what permissions it holds."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-10",
+                "title": "Log and audit delegated actions between agents",
+                "parts": [
+                  {
+                    "id": "IDN-10_smt",
+                    "name": "statement",
+                    "prose": "Ensure delegated actions between agents are logged and auditable to detect misuse of one agent's identity by another."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-11",
+                "title": "Verify identity before each action",
+                "parts": [
+                  {
+                    "id": "IDN-11_smt",
+                    "name": "statement",
+                    "prose": "Verify agent identity before each action rather than only at the start; re-authenticate and re-authorize mid-session for sensitive actions."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-12",
+                "title": "Create enforcement boundaries for agent identity",
+                "parts": [
+                  {
+                    "id": "IDN-12_smt",
+                    "name": "statement",
+                    "prose": "Use service meshes, Kubernetes NetworkPolicy, API gateways and similar mechanisms so agents can communicate only with authorized tools and services, limiting lateral movement if an agent is compromised or manipulated by prompt injection or tool hijacking."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-13",
+                "title": "Enforce delegation security between agents",
+                "parts": [
+                  {
+                    "id": "IDN-13_smt",
+                    "name": "statement",
+                    "prose": "Ensure agents cannot access resources or perform actions via another agent without explicit authorization."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-14",
+                "title": "Follow MCP authorization flow for HTTP-based transports",
+                "parts": [
+                  {
+                    "id": "IDN-14_smt",
+                    "name": "statement",
+                    "prose": "If using MCP Authorization with HTTP-based transport protocols, follow the authorization flow described in the MCP authorization specification."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-15",
+                "title": "Use secure, discoverable agent naming and identity resolution",
+                "parts": [
+                  {
+                    "id": "IDN-15_smt",
+                    "name": "statement",
+                    "prose": "Adopt frameworks such as the OWASP Agent Name Service (ANS) for cryptographically verifiable agent discovery and naming, mitigating agent impersonation and registry poisoning."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "IDN-16",
+                "title": "Detect delegated, transitive and abnormal privilege elevation",
+                "parts": [
+                  {
+                    "id": "IDN-16_smt",
+                    "name": "statement",
+                    "prose": "Monitor when an agent gains permissions indirectly through delegation chains, flag low-privilege agents that inherit or are handed higher-privilege scopes, and detect abnormal cross-agent elevation such as requests for new scopes or token reuse outside the original signed intent (e.g., device-code phishing flows)."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "security-agent-tenancy",
+        "title": "Security - Agent Tenancy",
+        "groups": [
+          {
+            "id": "security-agent-tenancy--agent-tenancy-practices",
+            "title": "Agent Tenancy Practices",
+            "controls": [
+              {
+                "id": "TEN-01",
+                "title": "Enable Just-in-Time (JIT) access provisioning",
+                "parts": [
+                  {
+                    "id": "TEN-01_smt",
+                    "name": "statement",
+                    "prose": "Create short-lived, ephemeral permissions for the task at hand. Agents request access only when needed and lose it when done."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "TEN-02",
+                "title": "Enforce the Principle of Least Privilege",
+                "parts": [
+                  {
+                    "id": "TEN-02_smt",
+                    "name": "statement",
+                    "prose": "Grant agents only the minimal permissions required, assuming every granted permission will eventually be used. Avoid \"just in case\" permissions since agents are designed to explore options."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "TEN-03",
+                "title": "Use fine-grained, scoped tokens per tool",
+                "parts": [
+                  {
+                    "id": "TEN-03_smt",
+                    "name": "statement",
+                    "prose": "Issue fine-grained, scoped tokens per tool using OAuth2 scopes."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "TEN-04",
+                "title": "Strip or mask secret environment variables by tool context",
+                "parts": [
+                  {
+                    "id": "TEN-04_smt",
+                    "name": "statement",
+                    "prose": "Dynamically strip or mask environment variables containing secrets or keys based on tool context, e.g., do not inject an API key into an agent whose task does not need it."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "TEN-05",
+                "title": "Apply ABAC and PBAC policies",
+                "parts": [
+                  {
+                    "id": "TEN-05_smt",
+                    "name": "statement",
+                    "prose": "Use Attribute-Based Access Control (ABAC) and Policy-Based Access Control (PBAC) to define dynamic policies controlling agent permissions based on the task or environment."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "TEN-06",
+                "title": "Isolate agents per trust boundary with strict workload partitioning",
+                "parts": [
+                  {
+                    "id": "TEN-06_smt",
+                    "name": "statement",
+                    "prose": "Isolate agents using namespace separation, container isolation, network segmentation or hardware partitioning (including GPU access), especially for agents serving different users, roles or organizational functions."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "TEN-07",
+                "title": "Enforce service-mesh controls across trust boundaries",
+                "parts": [
+                  {
+                    "id": "TEN-07_smt",
+                    "name": "statement",
+                    "prose": "Use service mesh capabilities (mTLS, identity-aware routing, authorization policies) to enforce secure communication and fine-grained access control between agents operating across trust boundaries."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "TEN-08",
+                "title": "Validate high-impact tool calls against policy-as-code with per-run credentials",
+                "parts": [
+                  {
+                    "id": "TEN-08_smt",
+                    "name": "statement",
+                    "prose": "Issue short-lived, task-scoped, one-time credentials for each agent run and validate every high-impact tool invocation against a policy-as-code rule before it executes, so a compromised or drifting agent cannot trigger chain reactions across other agents or systems."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "security-agent-data-access",
+        "title": "Security - Agent Data Access",
+        "groups": [
+          {
+            "id": "security-agent-data-access--data-source-access",
+            "title": "Data Source Access",
+            "controls": [
+              {
+                "id": "DAT-01",
+                "title": "Strictly scope agent access to data stores",
+                "parts": [
+                  {
+                    "id": "DAT-01_smt",
+                    "name": "statement",
+                    "prose": "Limit agents' access to data stores to only the information necessary for their task."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-02",
+                "title": "Segregate shared data stores and enforce query-level access controls",
+                "parts": [
+                  {
+                    "id": "DAT-02_smt",
+                    "name": "statement",
+                    "prose": "When multiple agents access common stores (e.g., RAG databases), enforce strong data segregation and query-level access controls to prevent leakage."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "security-agent-data-access--prompt-injection-and-jailbreak-mitigation",
+            "title": "Prompt Injection and Jailbreak Mitigation",
+            "controls": [
+              {
+                "id": "DAT-03",
+                "title": "Validate and sanitize inputs",
+                "parts": [
+                  {
+                    "id": "DAT-03_smt",
+                    "name": "statement",
+                    "prose": "Implement rigorous input validation and sanitization to filter out malicious payloads."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-04",
+                "title": "Use context-aware prompt templates and guardrails",
+                "parts": [
+                  {
+                    "id": "DAT-04_smt",
+                    "name": "statement",
+                    "prose": "Use context-aware prompt templates and guardrails that limit agent responses to authorized scopes."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-05",
+                "title": "Monitor for anomalies indicating prompt tampering",
+                "parts": [
+                  {
+                    "id": "DAT-05_smt",
+                    "name": "statement",
+                    "prose": "Employ monitoring and anomaly detection to catch unusual agent behavior that indicates prompt tampering (see Observability)."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-19",
+                "title": "Evaluate an intent-capsule pattern for goal binding",
+                "parts": [
+                  {
+                    "id": "DAT-19_smt",
+                    "name": "statement",
+                    "prose": "Evaluate binding the declared goal, constraints and context to each execution cycle in a signed envelope (an 'intent capsule') that restricts run-time use, so manipulated inputs cannot silently redirect agent goals."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-20",
+                "title": "Monitor for sensitive data exposure and risky action execution",
+                "parts": [
+                  {
+                    "id": "DAT-20_smt",
+                    "name": "statement",
+                    "prose": "Monitor conversations and agentic connections for exposure of sensitive data, and track risky action executions over time to detect manipulation or exfiltration."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-21",
+                "title": "Attach verifiable provenance to recommendations and external data",
+                "parts": [
+                  {
+                    "id": "DAT-21_smt",
+                    "name": "statement",
+                    "prose": "Attach verifiable metadata (source identifier, timestamp, integrity hash) to agent recommendations and external data, validate digital signatures, and enforce runtime policy checks that block actions lacking trusted provenance or exceeding the agent's declared scope."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "security-agent-data-access--tool-hijacking-prevention",
+            "title": "Tool Hijacking Prevention",
+            "controls": [
+              {
+                "id": "DAT-06",
+                "title": "Enforce permission boundaries on tool invocation",
+                "parts": [
+                  {
+                    "id": "DAT-06_smt",
+                    "name": "statement",
+                    "prose": "Enforce strict permission boundaries on tool invocation so agents can access only authorized tools."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-07",
+                "title": "Allow only pre-approved tool interfaces",
+                "parts": [
+                  {
+                    "id": "DAT-07_smt",
+                    "name": "statement",
+                    "prose": "Allow agents to use only pre-approved tool interfaces."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-08",
+                "title": "Audit and log all tool execution requests",
+                "parts": [
+                  {
+                    "id": "DAT-08_smt",
+                    "name": "statement",
+                    "prose": "Audit and log all tool execution requests to detect unauthorized or unexpected calls."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "security-agent-data-access--internal-api-security",
+            "title": "Internal API Security",
+            "controls": [
+              {
+                "id": "DAT-09",
+                "title": "Apply zero-trust authentication and authorization to internal APIs",
+                "parts": [
+                  {
+                    "id": "DAT-09_smt",
+                    "name": "statement",
+                    "prose": "Apply strong authentication and authorization on internal APIs using zero-trust principles to limit the risks of exposing internal APIs and of multi-agent collaboration."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-10",
+                "title": "Limit and segregate API surface exposed to agents",
+                "parts": [
+                  {
+                    "id": "DAT-10_smt",
+                    "name": "statement",
+                    "prose": "Limit the API surface exposed to agents and segregate APIs by agent role or task."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-11",
+                "title": "Restrict API access with network segmentation and firewall rules",
+                "parts": [
+                  {
+                    "id": "DAT-11_smt",
+                    "name": "statement",
+                    "prose": "Use network segmentation and firewall rules to restrict API access to trusted agent processes only."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-12",
+                "title": "Continuously monitor API usage",
+                "parts": [
+                  {
+                    "id": "DAT-12_smt",
+                    "name": "statement",
+                    "prose": "Continuously monitor API usage for unusual patterns or abuse."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-13",
+                "title": "Use mTLS for inter-service and agent-tool communications",
+                "parts": [
+                  {
+                    "id": "DAT-13_smt",
+                    "name": "statement",
+                    "prose": "Use mTLS to secure all inter-service and agent-to-tool communications."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "security-agent-data-access--isolated-runtime-environments",
+            "title": "Isolated Runtime Environments",
+            "controls": [
+              {
+                "id": "DAT-14",
+                "title": "Deploy agents in isolated runtime environments",
+                "parts": [
+                  {
+                    "id": "DAT-14_smt",
+                    "name": "statement",
+                    "prose": "Run agents in isolated runtimes such as containers or sandboxes, with strict memory and file system access controls that limit the agent's visibility and scope."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-15",
+                "title": "Use hardware-based isolation on shared infrastructure",
+                "parts": [
+                  {
+                    "id": "DAT-15_smt",
+                    "name": "statement",
+                    "prose": "Leverage Trusted Execution Environments (TEEs), secure enclaves and GPU-based confidential computing to protect model execution and intermediate memory states when running agents on shared infrastructure."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "security-agent-data-access--protection-of-execution-environment-and-logic",
+            "title": "Protection of Execution Environment and Logic",
+            "controls": [
+              {
+                "id": "DAT-16",
+                "title": "Minimize system prompt leakage",
+                "parts": [
+                  {
+                    "id": "DAT-16_smt",
+                    "name": "statement",
+                    "prose": "Ensure system prompts and configuration details are not exposed through user-facing APIs, logs or client-side code. Use context-scoped prompts and redact sensitive content in observability tools."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-17",
+                "title": "Restrict access to agent source code and runtime binaries",
+                "parts": [
+                  {
+                    "id": "DAT-17_smt",
+                    "name": "statement",
+                    "prose": "Avoid shipping exposed Python binaries or readable scripts; use compiled artifacts, signed containers or encrypted packages where possible."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 1"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-18",
+                "title": "Redact or rewrite sensitive flows",
+                "parts": [
+                  {
+                    "id": "DAT-18_smt",
+                    "name": "statement",
+                    "prose": "Add a layer of prompt moderation or transformation before LLMs receive inputs or return outputs to redact or rewrite sensitive flows."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "security-agent-data-access--memory-and-context",
+            "title": "Memory and Context",
+            "controls": [
+              {
+                "id": "DAT-22",
+                "title": "Prevent self-reinforcing re-ingestion of agent outputs into trusted memory",
+                "parts": [
+                  {
+                    "id": "DAT-22_smt",
+                    "name": "statement",
+                    "prose": "Do not automatically write an agent's own generated output back into trusted memory; require validation or independent verification first to avoid self-reinforcing contamination ('bootstrap poisoning')."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-23",
+                "title": "Apply trust scoring, expiry and decay to agent memory",
+                "parts": [
+                  {
+                    "id": "DAT-23_smt",
+                    "name": "statement",
+                    "prose": "Expire unverified memory entries and decay low-trust entries over time to limit poison persistence. Weight retrieval by trust and tenancy, and require two factors (e.g., a provenance score plus a human-verified tag) before surfacing high-impact memory."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-24",
+                "title": "Track provenance and detect anomalous updates to agent memory",
+                "parts": [
+                  {
+                    "id": "DAT-24_smt",
+                    "name": "statement",
+                    "prose": "Require source attribution for memory entries and detect suspicious updates or unusual update frequencies, supporting rollback or quarantine of suspected poisoning."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "security-agent-data-access--code-execution",
+            "title": "Code Execution",
+            "controls": [
+              {
+                "id": "DAT-25",
+                "title": "Prohibit dynamic evaluation in production agents",
+                "parts": [
+                  {
+                    "id": "DAT-25_smt",
+                    "name": "statement",
+                    "prose": "Ban eval-style dynamic evaluation of untrusted or agent-generated content in production agents, and require safe interpreters and taint-tracking on generated code."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "DAT-26",
+                "title": "Validate and encode agent-generated code and outputs before execution",
+                "parts": [
+                  {
+                    "id": "DAT-26_smt",
+                    "name": "statement",
+                    "prose": "Apply input validation and output encoding to agent-generated code and outputs, and separate code generation from execution with validation gates and pre-production checks, before anything is executed or passed to downstream systems."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "human-oversight-and-trust",
+        "title": "Human Oversight and Trust",
+        "groups": [
+          {
+            "id": "human-oversight-and-trust--approval-of-high-impact-actions",
+            "title": "Approval of High-Impact Actions",
+            "controls": [
+              {
+                "id": "HUM-01",
+                "title": "Require human approval for high-impact and irreversible actions",
+                "parts": [
+                  {
+                    "id": "HUM-01_smt",
+                    "name": "statement",
+                    "prose": "Require explicit human confirmation, using multi-step approval where warranted, before an agent performs destructive, irreversible, financial or sensitive-data-expanding actions (e.g., delete, transfer, publish). Show a pre-execution plan or dry-run/diff preview before approval and authenticate each such invocation individually."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "HUM-02",
+                "title": "Require human approval for privilege escalation",
+                "parts": [
+                  {
+                    "id": "HUM-02_smt",
+                    "name": "statement",
+                    "prose": "Require human approval whenever an agent requests elevated or high-privilege access, including privileges handed to it by another agent through delegation, so confused-deputy and memory-based escalation paths cannot complete unattended."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "human-oversight-and-trust--review-interfaces",
+            "title": "Review Interfaces",
+            "controls": [
+              {
+                "id": "HUM-03",
+                "title": "Separate preview from effect",
+                "parts": [
+                  {
+                    "id": "HUM-03_smt",
+                    "name": "statement",
+                    "prose": "Ensure that preview, summary or read-only review contexts cannot trigger network calls or state changes. Block such calls during preview and display a risk indicator with source provenance and the expected side effects."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0"
+                  }
+                ]
+              },
+              {
+                "id": "HUM-04",
+                "title": "Apply human-factors and UI safeguards to high-risk recommendations",
+                "parts": [
+                  {
+                    "id": "HUM-04_smt",
+                    "name": "statement",
+                    "prose": "Visually differentiate high-risk agent recommendations (e.g., banners or confirmation prompts), show low-confidence and unverified-source cues, avoid persuasive or emotionally manipulative language in safety-critical flows, remind users of agent limitations, and keep oversight personnel trained and assessed on these cues."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              },
+              {
+                "id": "HUM-05",
+                "title": "Let users report suspicious agent behavior",
+                "parts": [
+                  {
+                    "id": "HUM-05_smt",
+                    "name": "statement",
+                    "prose": "In user-interactive systems, provide a plain-language risk summary (not a model-generated rationale) and a clear way for users to flag suspicious or manipulative agent behavior, triggering automated review or a temporary lockdown of the agent's capabilities."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 0, Day 2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "containment-and-response",
+        "title": "Containment and Response",
+        "groups": [
+          {
+            "id": "containment-and-response--kill-switches",
+            "title": "Kill Switches",
+            "controls": [
+              {
+                "id": "CON-01",
+                "title": "Provide a supply-chain kill switch",
+                "parts": [
+                  {
+                    "id": "CON-01_smt",
+                    "name": "statement",
+                    "prose": "Implement emergency revocation that can instantly disable specific tools, prompts, plug-ins or agent connections across all deployments when a compromise is detected, preventing further cascading damage."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 1, Day 2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "containment-and-response--containment",
+            "title": "Containment",
+            "controls": [
+              {
+                "id": "CON-02",
+                "title": "Contain rogue agents with a kill switch, credential revocation and quarantine",
+                "parts": [
+                  {
+                    "id": "CON-02_smt",
+                    "name": "statement",
+                    "prose": "Provide rapid mechanisms to disable a misbehaving agent, revoke its credentials, and quarantine it in a sandboxed environment for forensic review."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2, Day 1"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "containment-and-response--recovery",
+            "title": "Recovery",
+            "controls": [
+              {
+                "id": "CON-03",
+                "title": "Reintegrate remediated agents only from a trusted baseline",
+                "parts": [
+                  {
+                    "id": "CON-03_smt",
+                    "name": "statement",
+                    "prose": "Restore quarantined or remediated agents from trusted baselines, and require fresh attestation, dependency verification and human approval before they rejoin production networks."
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "lifecycle-phases",
+                    "value": "Day 2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
